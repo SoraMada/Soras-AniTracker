@@ -60,3 +60,10 @@ Verwalte deine gesamte Sammlung zentral in einer App:
 Die jeweils aktuellsten Builds für **Windows** und **Android** findest du immer auf der Release-Seite:
 
 👉 **[Neuestes Release herunterladen](../../releases/latest)**
+
+## ⚠️ Sicherheitshinweise bei der Installation
+
+Da **Sora's AniTracker** als persönliches Projekt direkt über GitHub Releases verteilt wird (und nicht über offizielle App-Stores), zeigen Betriebssysteme bei der Installation standardmäßig Sicherheitswarnungen an:
+
+- **Android (APK / Google Play Protect):** Wenn *„App scan recommended“* erscheint, kannst du auf **„Install without scanning“** tippen, um die Installation fortzusetzen.
+- **Windows (SmartScreen):** Wenn *„Windows protected your PC“* erscheint, klicke auf **„Weitere Informationen“** und anschließend auf **„Trotzdem ausführen“**.
