@@ -1,8 +1,9 @@
 # Sora's AniTracker
 
-Ein moderner **Omni-Tracker** für Anime, Manga, Serien, K-Dramas, Filme und Spiele – verfügbar für **Windows**, **Android** und als **Web-App**.
+Ein moderner **Omni-Tracker** für Anime, Manga, Serien, K-Dramas, Filme und Spiele – verfügbar für **Windows**, **Android**, **iOS (Web-App)** und im **Browser**.
 
-> 📥 **Aktuelle Version herunterladen:** [Neuestes Release](../../releases/latest) *(Offizielle Auto-Update-Releases für Windows und Android)*
+> 🌐 **Web-App starten:** [soramada.github.io/Soras-AniTracker](https://soramada.github.io/Soras-AniTracker/)  
+> 📥 **Desktop & Android:** [Neuestes Release herunterladen](../../releases/latest)
 
 ---
 
@@ -35,7 +36,7 @@ Verwalte deine gesamte Sammlung zentral in einer App:
 
 ### ☁️ Account-System & Cloud-Sync
 - Synchronisiere deine gesamten Daten und Listen automatisch über die Cloud.
-- Nahtloser Wechsel zwischen **Desktop (Windows)**, **Handy (Android)** und der **Web-App** – dein Stand ist auf allen Geräten und Instanzen immer aktuell.
+- Nahtloser Wechsel zwischen **Desktop (Windows)**, **Handy (Android / iOS)** und der **Web-App** – dein Stand ist auf allen Geräten und Instanzen immer aktuell.
 
 ### 🔄 Import & Synchronisation
 - Importiere und synchronisiere deine bestehenden Listen direkt über:
@@ -59,15 +60,23 @@ Verwalte deine gesamte Sammlung zentral in einer App:
 
 ## 📥 Download & Installation
 
-Die jeweils aktuellsten Builds für **Windows** und **Android** findest du immer auf der Release-Seite:
+### 🌐 Web-App (Browser)
+Die Web-App läuft direkt im Browser ohne Installation:  
+👉 **[https://soramada.github.io/Soras-AniTracker/](https://soramada.github.io/Soras-AniTracker/)**
 
+### 🍎 iPhone / iPad (iOS)
+Auf iOS kannst du die Web-App wie eine normale App auf deinem Startbildschirm nutzen:
+1. Öffne **[https://soramada.github.io/Soras-AniTracker/](https://soramada.github.io/Soras-AniTracker/)** in **Safari** (oder deinem iOS-Browser).
+2. Tippe unten in der Leiste auf das **Teilen-Symbol** (Viereck mit Pfeil nach oben).
+3. Scrolle nach unten und wähle **„Zum Home-Bildschirm“** aus.
+4. Bestätige oben rechts mit **„Hinzufügen“** – die App erscheint jetzt als Icon auf deinem Homescreen.
+
+### 💻 Windows & 🤖 Android
+Die aktuellsten Builds für **Windows** und **Android** findest du auf der Release-Seite:  
 👉 **[Neuestes Release herunterladen](../../releases/latest)**
 
-## ⚠️ Sicherheitshinweise bei der Installation
+> ⚠️ **Sicherheitshinweise bei der Installation**  
+> Da **Sora's AniTracker** als persönliches Projekt direkt über GitHub Releases verteilt wird, zeigen Betriebssysteme standardmäßig Sicherheitswarnungen an:
+> - **Android (APK / Google Play Protect):** Wenn *„App scan recommended“* erscheint, tippe auf **„Install without scanning“**, um die Installation fortzusetzen.
+> - **Windows (SmartScreen):** Wenn *„Windows protected your PC“* erscheint, klicke auf **„Weitere Informationen“** und anschließend auf **„Trotzdem ausführen“**.
 
-Da **Sora's AniTracker** als persönliches Projekt direkt über GitHub Releases verteilt wird (und nicht über offizielle App-Stores), zeigen Betriebssysteme bei der Installation standardmäßig Sicherheitswarnungen an:
-
-- **Android (APK / Google Play Protect):** Wenn *„App scan recommended“* erscheint, kannst du auf **„Install without scanning“** tippen, um die Installation fortzusetzen.
-- **Windows (SmartScreen):** Wenn *„Windows protected your PC“* erscheint, klicke auf **„Weitere Informationen“** und anschließend auf **„Trotzdem ausführen“**.
-
-Das Garantieren der Sicherheit der App erfolgt auf Vertrauen, da es ein persönliches Projekt ist. 
