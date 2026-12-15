@@ -12,6 +12,8 @@ Ein moderner **Omni-Tracker** für Anime, Manga, Serien, K-Dramas, Filme und Spi
 
 Ursprünglich gestartet als reiner Anime-Tracker zum Verwalten von Watchlists und Verfolgen neuer Releases, ist die App durch kontinuierliches Feedback stetig gewachsen – bis hin zu einem plattformübergreifenden Omni-Tracker für alle möglichen Medien an einem Ort.
 
+**Die gesamte App wurde mithilfe KI erstellt und gevibecoded. Jedoch wird alles ausführlich getestet und nur veröffentlicht, wenn es meinen Qualitätsstandards und Ansprüchen genügt.**
+
 ---
 
 ## 🎯 Unterstützte Medien
@@ -67,3 +69,5 @@ Da **Sora's AniTracker** als persönliches Projekt direkt über GitHub Releases 
 
 - **Android (APK / Google Play Protect):** Wenn *„App scan recommended“* erscheint, kannst du auf **„Install without scanning“** tippen, um die Installation fortzusetzen.
 - **Windows (SmartScreen):** Wenn *„Windows protected your PC“* erscheint, klicke auf **„Weitere Informationen“** und anschließend auf **„Trotzdem ausführen“**.
+
+Das Garantieren der Sicherheit der App erfolgt auf Vertrauen, da es ein persönliches Projekt ist. 
