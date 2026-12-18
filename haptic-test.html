@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="robots" content="noindex, nofollow" />
+<title>iPhone-Haptik-Test</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px 16px 48px;
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0e1015; color: #e8eaf0;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1 { font-size: 20px; margin: 4px 0 4px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; color: #aab0c0; text-transform: uppercase; letter-spacing: .04em; }
+  p { margin: 6px 0; color: #aab0c0; }
+  .card {
+    position: relative; border: 1px solid #2a2f3c; background: #171a22;
+    border-radius: 16px; padding: 14px; margin: 10px 0;
+  }
+  .card h3 { margin: 0 0 4px; font-size: 16px; }
+  .card .hint { font-size: 13px; color: #8a91a3; margin: 0 0 10px; }
+  .btn {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 64px; border-radius: 14px; border: 1px solid #3a4152;
+    background: #232837; color: #fff; font-size: 17px; font-weight: 600;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    overflow: hidden; cursor: pointer;
+  }
+  .btn:active { background: #2f3648; }
+  .counts { display: flex; gap: 14px; margin-top: 8px; font-size: 13px; color: #8a91a3; flex-wrap: wrap; }
+  .counts b { color: #e8eaf0; }
+  /* A: visible native switch */
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 0 6px; font-size: 17px; font-weight: 600; }
+  .switch-row input { transform: scale(1.5); transform-origin: right center; }
+  /* B: invisible switch exactly over the button, hit by the real finger */
+  .overlay-label { position: absolute; inset: 0; display: block; opacity: 0; z-index: 2; }
+  .overlay-label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+  .status { font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: pre-wrap; word-break: break-word; background: #11141b; border: 1px solid #2a2f3c; border-radius: 12px; padding: 10px; color: #c8cdd8; }
+  .check { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-bottom: 1px solid #222734; font-size: 16px; }
+  .check input { width: 22px; height: 22px; }
+  .row-btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .small-btn { flex: 1 1 140px; min-height: 44px; border-radius: 12px; border: 1px solid #3a4152; background: #232837; color: #fff; font-size: 15px; font-weight: 600; }
+  textarea { width: 100%; min-height: 70px; border-radius: 12px; border: 1px solid #2a2f3c; background: #11141b; color: #e8eaf0; padding: 10px; font: inherit; }
+</style>
+</head>
+<body>
+  <h1>iPhone-Haptik-Test</h1>
+  <p>Tippe jede Variante ein paar Mal mit dem Finger an und achte darauf, ob du einen kurzen Tick spürst. Danach unten abhaken und das Ergebnis kopieren.</p>
+  <p>Vorher prüfen: Einstellungen → Sounds &amp; Haptik → <b>Systemhaptik</b> muss an sein.</p>
+
+  <h2>Varianten</h2>
+
+  <div class="card" id="card-A">
+    <h3>A · Sichtbarer System-Schalter</h3>
+    <p class="hint">Den echten iOS-Schalter rechts mit dem Finger umlegen.</p>
+    <label class="switch-row">
+      <span>Schalter umlegen</span>
+      <input type="checkbox" switch id="input-A" />
+    </label>
+    <div class="counts">Tipps: <b data-taps="A">0</b> · Umgeschaltet: <b data-changes="A">0</b></div>
+  </div>
+
+  <div class="card" id="card-B">
+    <h3>B · Unsichtbarer Schalter über dem Knopf</h3>
+    <p class="hint">Sieht aus wie ein normaler Knopf, dein Finger trifft aber einen unsichtbaren Schalter.</p>
+    <div class="btn">
+      Knopf B antippen
+      <label class="overlay-label" aria-label="Knopf B">
+        <input type="checkbox" switch id="input-B" />
+      </label>
+    </div>
+    <div class="counts">Tipps: <b data-taps="B">0</b> · Umgeschaltet: <b data-changes="B">0</b></div>
+  </div>
+
+  <div class="card" id="card-C">
+    <h3>C · Versteckter Schalter (display:none), Tipp aufs Label</h3>
+    <p class="hint">Kontrolle: Erwartung ist kein Tick.</p>
+    <label class="btn">
+      Knopf C antippen
+      <input type="checkbox" switch id="input-C" style="display:none" />
+    </label>
+    <div class="counts">Tipps: <b data-taps="C">0</b> · Umgeschaltet: <b data-changes="C">0</b></div>
+  </div>
+
+  <div class="card" id="card-D">
+    <h3>D · Programmatischer Klick im Touch-Handler</h3>
+    <p class="hint">Kontrolle: so war der erste Versuch (Schalter außerhalb des Bildschirms, <code>label.click()</code> bei touchend).</p>
+    <button type="button" class="btn" id="btn-D">Knopf D antippen</button>
+    <div class="counts">Tipps: <b data-taps="D">0</b> · Umgeschaltet: <b data-changes="D">0</b></div>
+  </div>
+
+  <div class="card" id="card-E">
+    <h3>E · Programmatischer Klick, Schalter sichtbar im Bild</h3>
+    <p class="hint">Zusätzlicher Test: <code>label.click()</code> im Klick-Handler, der Schalter liegt fast unsichtbar (opacity 0.01) im sichtbaren Bereich.</p>
+    <button type="button" class="btn" id="btn-E">Knopf E antippen</button>
+    <div class="counts">Tipps: <b data-taps="E">0</b> · Umgeschaltet: <b data-changes="E">0</b></div>
+  </div>
+
+  <div class="card" id="card-F">
+    <h3>F · Programmatischer Klick, Schalter im &lt;head&gt;</h3>
+    <p class="hint">Zusätzlicher Test: so machen es manche Bibliotheken (Schalter wird nie angezeigt, <code>label.click()</code> im Klick-Handler).</p>
+    <button type="button" class="btn" id="btn-F">Knopf F antippen</button>
+    <div class="counts">Tipps: <b data-taps="F">0</b> · Umgeschaltet: <b data-changes="F">0</b></div>
+  </div>
+
+  <h2>Gerät</h2>
+  <div class="status" id="status">…</div>
+
+  <h2>Checkliste</h2>
+  <div id="checklist"></div>
+  <p style="margin-top:12px">Notiz (optional):</p>
+  <textarea id="note" placeholder="z. B. Tick bei B nur schwach, bei E doppelt …"></textarea>
+  <div class="row-btns">
+    <button type="button" class="small-btn" id="copy">Ergebnis kopieren</button>
+    <button type="button" class="small-btn" id="reset">Zurücksetzen</button>
+  </div>
+  <p id="copy-info" style="min-height:1.4em"></p>
+
+<script>
+(function () {
+  var VARIANTS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  var taps = {}, changes = {};
+  VARIANTS.forEach(function (v) { taps[v] = 0; changes[v] = 0; });
+
+  function render(v) {
+    document.querySelector('[data-taps="' + v + '"]').textContent = taps[v];
+    document.querySelector('[data-changes="' + v + '"]').textContent = changes[v];
+  }
+  function tap(v) { taps[v]++; render(v); }
+  function changed(v) { changes[v]++; render(v); }
+
+  function makeSwitch() {
+    var label = document.createElement('label');
+    var input = document.createElement('input');
+    input.type = 'checkbox';
+    input.setAttribute('switch', '');
+    label.appendChild(input);
+    return { label: label, input: input };
+  }
+
+  // A, B, C: the real finger hits the label/switch; count taps on the card and toggles on the input
+  ['A', 'B', 'C'].forEach(function (v) {
+    var card = document.getElementById('card-' + v);
+    var input = document.getElementById('input-' + v);
+    card.addEventListener('pointerdown', function () { tap(v); });
+    input.addEventListener('change', function () { changed(v); });
+  });
+
+  // D: off-screen switch, label.click() inside touchend (the failed first attempt)
+  var d = makeSwitch();
+  d.label.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;';
+  document.body.appendChild(d.label);
+  d.input.addEventListener('change', function () { changed('D'); });
+  var btnD = document.getElementById('btn-D');
+  btnD.addEventListener('touchend', function () { tap('D'); d.label.click(); });
+  btnD.addEventListener('click', function (e) { if (!('ontouchend' in window)) { tap('D'); d.label.click(); } e.preventDefault(); });
+
+  // E: on-screen, almost invisible switch, label.click() inside the click handler
+  var e = makeSwitch();
+  e.label.style.cssText = 'position:fixed;left:8px;bottom:8px;width:44px;height:28px;opacity:0.01;pointer-events:none;z-index:-1;';
+  document.body.appendChild(e.label);
+  e.input.addEventListener('change', function () { changed('E'); });
+  document.getElementById('btn-E').addEventListener('click', function () { tap('E'); e.label.click(); });
+
+  // F: switch inside <head>, label.click() inside the click handler
+  var f = makeSwitch();
+  document.head.appendChild(f.label);
+  f.input.addEventListener('change', function () { changed('F'); });
+  document.getElementById('btn-F').addEventListener('click', function () { tap('F'); f.label.click(); });
+
+  // Device status
+  var ua = navigator.userAgent;
+  var iosMatch = ua.match(/OS (\d+)[_.](\d+)/);
+  var safariMatch = ua.match(/Version\/([\d.]+)/);
+  var probe = document.createElement('input');
+  probe.type = 'checkbox';
+  probe.setAttribute('switch', '');
+  document.body.appendChild(probe);
+  var switchProp = 'switch' in probe ? String(probe['switch']) : 'nicht vorhanden';
+  var appearance = getComputedStyle(probe).getPropertyValue('appearance') || getComputedStyle(probe).getPropertyValue('-webkit-appearance');
+  probe.remove();
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  var lines = [
+    'iOS-Version: ' + (iosMatch ? iosMatch[1] + '.' + iosMatch[2] : 'unbekannt'),
+    'Safari-Version: ' + (safariMatch ? safariMatch[1] : 'unbekannt'),
+    'Home-Bildschirm-App: ' + (standalone ? 'ja' : 'nein (Safari)'),
+    "'vibrate' in navigator: " + ('vibrate' in navigator),
+    "input.switch-Eigenschaft: " + switchProp,
+    'appearance des Schalters: ' + (appearance || 'leer'),
+    'Bildschirmbreite (CSS px): ' + window.innerWidth,
+    'User-Agent: ' + ua,
+  ];
+  document.getElementById('status').textContent = lines.join('\n');
+
+  // Checklist (saved on the device)
+  var KEY = 'haptic-test-results';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (err) { saved = {}; }
+  var list = document.getElementById('checklist');
+  VARIANTS.forEach(function (v) {
+    var row = document.createElement('label');
+    row.className = 'check';
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = !!saved[v];
+    box.addEventListener('change', function () { saved[v] = box.checked; localStorage.setItem(KEY, JSON.stringify(saved)); });
+    row.appendChild(box);
+    row.appendChild(document.createTextNode('Tick gespürt bei ' + v));
+    list.appendChild(row);
+  });
+  var note = document.getElementById('note');
+  note.value = saved.note || '';
+  note.addEventListener('input', function () { saved.note = note.value; localStorage.setItem(KEY, JSON.stringify(saved)); });
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var out = ['Haptik-Test Ergebnis'];
+    VARIANTS.forEach(function (v) {
+      out.push(v + ': Tick ' + (saved[v] ? 'JA' : 'nein') + ' · Tipps ' + taps[v] + ' · umgeschaltet ' + changes[v]);
+    });
+    if (saved.note) out.push('Notiz: ' + saved.note);
+    out.push('', lines.join('\n'));
+    var text = out.join('\n');
+    var info = document.getElementById('copy-info');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { info.textContent = 'Kopiert. Füg es einfach im Chat ein.'; },
+        function () { note.value = text; info.textContent = 'Kopieren ging nicht, Ergebnis steht im Notizfeld.'; });
+    } else {
+      note.value = text; info.textContent = 'Kopieren ging nicht, Ergebnis steht im Notizfeld.';
+    }
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    saved = {}; localStorage.removeItem(KEY); note.value = '';
+    list.querySelectorAll('input').forEach(function (b) { b.checked = false; });
+    VARIANTS.forEach(function (v) { taps[v] = 0; changes[v] = 0; render(v); });
+  });
+})();
+</script>
+</body>
+</html>
