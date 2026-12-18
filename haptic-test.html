@@ -46,6 +46,11 @@
   .row-btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .small-btn { flex: 1 1 140px; min-height: 44px; border-radius: 12px; border: 1px solid #3a4152; background: #232837; color: #fff; font-size: 15px; font-weight: 600; }
   textarea { width: 100%; min-height: 70px; border-radius: 12px; border: 1px solid #2a2f3c; background: #11141b; color: #e8eaf0; padding: 10px; font: inherit; }
+  .g-list { max-height: 260px; overflow-y: auto; -webkit-overflow-scrolling: touch; border: 1px solid #2a2f3c; border-radius: 12px; margin-top: 8px; }
+  .g-row { display: block; width: 100%; padding: 14px 12px; border: 0; border-bottom: 1px solid #222734; background: transparent; color: #e8eaf0; font-size: 15px; text-align: left; }
+  .g-grid { display: grid; gap: 8px; }
+  .g-grid a { color: #8fb4ff; }
+  .g-input { width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid #3a4152; background: #11141b; color: #fff; padding: 0 12px; font-size: 16px; }
 </style>
 </head>
 <body>
@@ -108,6 +113,22 @@
     <div class="counts">Tipps: <b data-taps="F">0</b> · Umgeschaltet: <b data-changes="F">0</b></div>
   </div>
 
+  <div class="card" id="card-G">
+    <h3>G · So würde es in der App laufen</h3>
+    <p class="hint">Beim Antippen legt die Seite blitzschnell einen unsichtbaren Schalter unter deinen Finger und gibt den Tipp danach an den eigentlichen Knopf weiter. Bitte alles hier ausprobieren:</p>
+    <div class="g-grid" data-g-scope>
+      <button type="button" class="btn" id="g-btn">Knopf G antippen</button>
+      <div class="counts">Tipps: <b id="g-taps">0</b> · Knopf ausgelöst: <b id="g-clicks">0</b> <span>(sollte gleich sein)</span></div>
+      <a href="#g-link" id="g-link">Link G antippen (springt zu „#g-link“)</a>
+      <div class="counts">Link ausgelöst: <b id="g-hash">0</b></div>
+      <label class="check" style="border:0"><input type="checkbox" id="g-check" /> Normales Häkchen G</label>
+      <div class="counts">Häkchen umgeschaltet: <b id="g-checks">0</b></div>
+      <input class="g-input" id="g-text" type="text" placeholder="Textfeld G: Tastatur muss aufgehen" />
+      <div class="g-list" id="g-list"></div>
+      <div class="counts">Listen-Zeile ausgelöst: <b id="g-rows">0</b></div>
+    </div>
+  </div>
+
   <h2>Gerät</h2>
   <div class="status" id="status">…</div>
 
@@ -124,6 +145,15 @@
 <script>
 (function () {
   var VARIANTS = ['A', 'B', 'C', 'D', 'E', 'F'];
+  var G_CHECKS = [
+    ['G-tick', 'G: Tick beim Knopf'],
+    ['G-count', 'G: Knopf zählt genau 1 pro Tipp'],
+    ['G-link', 'G: Link löst aus (Zähler steigt)'],
+    ['G-check', 'G: Häkchen lässt sich umschalten'],
+    ['G-text', 'G: Textfeld öffnet die Tastatur'],
+    ['G-scroll', 'G: Liste scrollt normal'],
+    ['G-row', 'G: Tick + Zähler beim Antippen einer Zeile'],
+  ];
   var taps = {}, changes = {};
   VARIANTS.forEach(function (v) { taps[v] = 0; changes[v] = 0; });
 
@@ -173,6 +203,67 @@
   f.input.addEventListener('change', function () { changed('F'); });
   document.getElementById('btn-F').addEventListener('click', function () { tap('F'); f.label.click(); });
 
+  // ---- G: invisible switch placed under the finger on pointerdown, tap forwarded afterwards ----
+  (function () {
+    var scope = document.querySelector('[data-g-scope]');
+    var list = document.getElementById('g-list');
+    for (var i = 1; i <= 30; i++) {
+      var row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'g-row';
+      row.textContent = 'Zeile ' + i + ' (scrollen + antippen)';
+      list.appendChild(row);
+    }
+    var counts = { taps: 0, clicks: 0, hash: 0, checks: 0, rows: 0 };
+    function show(k) { document.getElementById('g-' + k).textContent = counts[k]; }
+    document.getElementById('g-btn').addEventListener('click', function () { counts.clicks++; show('clicks'); });
+    window.addEventListener('hashchange', function () { if (location.hash === '#g-link') { counts.hash++; show('hash'); history.replaceState(null, '', location.pathname); } });
+    document.getElementById('g-check').addEventListener('change', function () { counts.checks++; show('checks'); });
+    list.addEventListener('click', function (e) { if (e.target.closest('.g-row')) { counts.rows++; show('rows'); } });
+
+    var EXCLUDE = 'input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]';
+    var TARGETS = 'button, a[href], label, input[type=checkbox], input[type=radio], [role=button]';
+    var overlay = document.createElement('label');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.style.cssText = 'position:fixed;left:0;top:0;width:44px;height:44px;margin:0;opacity:0;z-index:2147483647;display:none;';
+    var sw = document.createElement('input');
+    sw.type = 'checkbox';
+    sw.setAttribute('switch', '');
+    sw.tabIndex = -1;
+    sw.style.display = 'none';
+    overlay.appendChild(sw);
+    document.body.appendChild(overlay);
+    sw.addEventListener('click', function (e) { e.stopPropagation(); });
+    var hideTimer = 0;
+    function hide() { overlay.style.display = 'none'; overlay.style.pointerEvents = ''; }
+
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') return;
+      var t = e.target;
+      if (!t || !scope.contains(t) || t.closest(EXCLUDE) || !t.closest(TARGETS)) return;
+      counts.taps++; show('taps');
+      overlay.style.left = (e.clientX - 22) + 'px';
+      overlay.style.top = (e.clientY - 22) + 'px';
+      overlay.style.pointerEvents = 'auto';
+      overlay.style.display = 'block';
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(hide, 900);
+    }, true);
+    document.addEventListener('pointercancel', hide, true);
+
+    overlay.addEventListener('click', function (e) {
+      if (e.target !== overlay) return;
+      overlay.style.pointerEvents = 'none';
+      var real = document.elementFromPoint(e.clientX, e.clientY);
+      setTimeout(hide, 0);
+      if (!real) return;
+      real.dispatchEvent(new MouseEvent('click', {
+        bubbles: true, cancelable: true, view: window, detail: 1,
+        clientX: e.clientX, clientY: e.clientY, screenX: e.screenX, screenY: e.screenY,
+      }));
+    });
+  })();
+
   // Device status
   var ua = navigator.userAgent;
   var iosMatch = ua.match(/OS (\d+)[_.](\d+)/);
@@ -213,6 +304,17 @@
     row.appendChild(document.createTextNode('Tick gespürt bei ' + v));
     list.appendChild(row);
   });
+  G_CHECKS.forEach(function (c) {
+    var row = document.createElement('label');
+    row.className = 'check';
+    var box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = !!saved[c[0]];
+    box.addEventListener('change', function () { saved[c[0]] = box.checked; localStorage.setItem(KEY, JSON.stringify(saved)); });
+    row.appendChild(box);
+    row.appendChild(document.createTextNode(c[1]));
+    list.appendChild(row);
+  });
   var note = document.getElementById('note');
   note.value = saved.note || '';
   note.addEventListener('input', function () { saved.note = note.value; localStorage.setItem(KEY, JSON.stringify(saved)); });
@@ -222,6 +324,8 @@
     VARIANTS.forEach(function (v) {
       out.push(v + ': Tick ' + (saved[v] ? 'JA' : 'nein') + ' · Tipps ' + taps[v] + ' · umgeschaltet ' + changes[v]);
     });
+    G_CHECKS.forEach(function (c) { out.push(c[1] + ': ' + (saved[c[0]] ? 'JA' : 'nein')); });
+    out.push('G-Zähler: Tipps ' + document.getElementById('g-taps').textContent + ' · Knopf ' + document.getElementById('g-clicks').textContent + ' · Link ' + document.getElementById('g-hash').textContent + ' · Häkchen ' + document.getElementById('g-checks').textContent + ' · Zeilen ' + document.getElementById('g-rows').textContent);
     if (saved.note) out.push('Notiz: ' + saved.note);
     out.push('', lines.join('\n'));
     var text = out.join('\n');
